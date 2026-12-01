@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALGO QUEST — The Journey of a Programmer</title>
+<meta name="description" content="Belajar algoritma dasar pemrogrammaan dengan petualangan RPG pixel art.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23172554'/%3E%3Cpath d='M6 22h20M10 18h12M14 14h4' stroke='%2338BDF8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="screen-title" class="screen active">
+    <div class="title-world">
+      <div class="sky">
+        <div class="stars" id="title-stars"></div>
+        <div class="sun-glow"></div>
+        <div class="cloud cloud-a"></div>
+        <div class="cloud cloud-b"></div>
+        <div class="cloud cloud-c"></div>
+        <div class="mountain mountain-back"></div>
+        <div class="mountain mountain-mid"></div>
+        <div class="mountain mountain-front"></div>
+        <canvas class="castle-sprite" data-sprite="castle" data-scale="4"></canvas>
+        <div class="ground"></div>
+        <canvas class="title-hero" data-sprite="heroIdle" data-scale="6"></canvas>
+        <canvas class="title-slime" data-sprite="slime" data-scale="4"></canvas>
+      </div>
+    </div>
+
+    <div class="title-content">
+      <div class="logo-wrap">
+        <div class="logo-sparkle">✦</div>
+        <h1 class="game-logo"><span class="logo-algo">ALGO</span><span class="logo-quest">QUEST</span></h1>
+        <p class="logo-sub">THE JOURNEY OF A PROGRAMMER</p>
+        <div class="logo-rule"><span></span>◆<span></span></div>
+      </div>
+
+      <div class="title-tagline">Learn Algorithms by Playing Adventures</div>
+
+      <div class="title-buttons">
+        <button class="btn btn-primary btn-lg" id="btn-play"><span class="btn-icon">▶</span> PLAY ADVENTURE</button>
+        <button class="btn btn-secondary btn-lg" id="btn-continue"><span class="btn-icon">↻</span> CONTINUE JOURNEY</button>
+        <button class="btn btn-ghost btn-lg" id="btn-how"><span class="btn-icon">?</span> HOW TO PLAY</button>
+      </div>
+
+      <div class="title-save-info" id="title-save-info"></div>
+    </div>
+
+    <button class="sound-toggle" id="title-sound" title="Suara ON/OFF">♪ ON</button>
+  </section>
+
+  <!-- ============ CREATE PLAYER ============ -->
+  <section id="screen-create" class="screen">
+    <div class="create-bg"></div>
+    <div class="create-card pixel-panel">
+      <div class="create-step">◆ CHARACTER CREATION ◆</div>
+      <h2 class="heading">Buat Petualangmu</h2>
+      <p class="muted center">Setiap pahlawan hebat dimulai dari satu langkah kecil.</p>
+
+      <label class="field-label" for="player-name">NAMA PETUALANG</label>
+      <input id="player-name" class="input" type="text" maxlength="16" placeholder="Contoh: CodeMaster" autocomplete="off">
+      <div class="input-hint" id="name-hint">Maksimal 16 karakter.</div>
+
+      <label class="field-label">PILIH AVATAR</label>
+      <div class="avatar-picker" id="avatar-picker"></div>
+
+      <label class="field-label">PILIH WARNA TOPENG</label>
+      <div class="color-picker" id="color-picker"></div>
+
+      <button class="btn btn-primary btn-block" id="btn-start-quest">MULAI PETUALANGAN ▶</button>
+    </div>
+  </section>
+
+  <!-- ============ GAME SHELL ============ -->
+  <section id="screen-game" class="screen">
+    <header class="topbar">
+      <button class="icon-btn nav-toggle" id="nav-toggle" title="Menu">☰</button>
+      <div class="topbar-logo" id="home-logo">ALGO<span>QUEST</span></div>
+      <div class="topbar-stats">
+        <div class="stat-chip chip-xp"><span class="chip-ico">★</span><span id="top-xp">0</span> XP</div>
+        <div class="stat-chip chip-coin"><span class="chip-ico">◉</span><span id="top-coins">0</span></div>
+        <div class="stat-chip chip-streak"><span class="chip-ico">♨</span><span id="top-streak">0</span></div>
+        <div class="stat-chip chip-level"><span id="top-level">Lv.1</span></div>
+      </div>
+      <button class="icon-btn" id="sound-btn" title="Suara">♪</button>
+      <button class="icon-btn" id="music-btn" title="Musik">♫</button>
+    </header>
+
+    <div class="game-body">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-player">
+          <div class="avatar-frame"><canvas data-sprite="heroIdle" data-scale="4"></canvas></div>
+          <div class="sidebar-player-info">
+            <div class="player-name" id="side-name">Petualang</div>
+            <div class="player-title" id="side-title">Beginner</div>
+          </div>
+        </div>
+        <div class="xp-track"><div class="xp-fill" id="side-xp-fill"></div><span class="xp-text" id="side-xp-text">0 / 300 XP</span></div>
+        <nav class="nav-menu">
+          <button class="nav-item active" data-view="dashboard"><span class="nav-ico">⌂</span> Game World</button>
+          <button class="nav-item" data-view="map"><span class="nav-ico">✦</span> Learning Map</button>
+          <button class="nav-item" data-view="inventory"><span class="nav-ico">▣</span> Inventory</button>
+          <button class="nav-item" data-view="achievement"><span class="nav-ico">★</span> Achievement</button>
+          <button class="nav-item" data-view="profile"><span class="nav-ico">♟</span> Profile</button>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="mini-btn" id="btn-help">? Bantuan</button>
+          <button class="mini-btn danger" id="btn-reset">↺ Reset</button>
+        </div>
+      </aside>
+
+      <main class="game-content">
+        <section id="view-dashboard" class="view active"></section>
+        <section id="view-map" class="view"></section>
+        <section id="view-inventory" class="view"></section>
+        <section id="view-achievement" class="view"></section>
+        <section id="view-profile" class="view"></section>
+        <section id="view-stage" class="view"></section>
+      </main>
+    </div>
+  </section>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<div id="stage-transition" class="stage-transition"><div class="transition-inner"><div class="transition-spark">✦</div><div id="transition-text">LOADING...</div></div></div>
+<div id="fx-layer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
